@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест по технике безопасности</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 40px;
+            max-width: 700px;
+            width: 100%;
+            color: #fff;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+            background: linear-gradient(90deg, #f7971e, #ffd200);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #f7971e, #ffd200);
+            border-radius: 3px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+
+        .question-counter {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .question-text {
+            font-size: 20px;
+            font-weight: 600;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .option {
+            background: rgba(255, 255, 255, 0.07);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            padding: 16px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 15px;
+            color: #ddd;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .option:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.25);
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            background: rgba(247, 151, 30, 0.15);
+            border-color: #f7971e;
+            color: #fff;
+        }
+
+        .option.correct {
+            background: rgba(46, 213, 115, 0.2);
+            border-color: #2ed573;
+            color: #fff;
+        }
+
+        .option.wrong {
+            background: rgba(255, 71, 87, 0.2);
+            border-color: #ff4757;
+            color: #fff;
+        }
+
+        .option-letter {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 13px;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        .option.selected .option-letter {
+            background: #f7971e;
+            color: #000;
+        }
+
+        .option.correct .option-letter {
+            background: #2ed573;
+            color: #000;
+        }
+
+        .option.wrong .option-letter {
+            background: #ff4757;
+            color: #fff;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-next {
+            background: linear-gradient(90deg, #f7971e, #ffd200);
+            color: #000;
+        }
+
+        .btn-next:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(247, 151, 30, 0.3);
+        }
+
+        .btn-next:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-restart {
+            background: linear-gradient(90deg, #f7971e, #ffd200);
+            color: #000;
+            margin-top: 20px;
+        }
+
+        .btn-restart:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(247, 151, 30, 0.3);
+        }
+
+        /* Start Screen */
+        .start-screen {
+            text-align: center;
+        }
+
+        .start-screen .icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+
+        .start-screen h2 {
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .start-screen p {
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .btn-start {
+            background: linear-gradient(90deg, #f7971e, #ffd200);
+            color: #000;
+            padding: 18px 50px;
+            border: none;
+            border-radius: 14px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-start:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(247, 151, 30, 0.3);
+        }
+
+        /* Result Screen */
+        .result-screen {
+            text-align: center;
+            display: none;
+        }
+
+        .result-screen .icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+
+        .result-screen h2 {
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+
+        .result-screen .score {
+            font-size: 72px;
+            font-weight: 800;
+            background: linear-gradient(90deg, #f7971e, #ffd200);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 20px 0;
+        }
+
+        .result-screen .score-label {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .result-screen .result-message {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .result-bar {
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            margin: 25px 0;
+            overflow: hidden;
+        }
+
+        .result-bar-fill {
+            height: 100%;
+            border-radius: 5px;
+            transition: width 1s ease;
+            width: 0%;
+        }
+
+        .result-bar-fill.good {
+            background: linear-gradient(90deg, #2ed573, #7bed9f);
+        }
+
+        .result-bar-fill.medium {
+            background: linear-gradient(90deg, #ffa502, #ffd200);
+        }
+
+        .result-bar-fill.bad {
+            background: linear-gradient(90deg, #ff4757, #ff6b81);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .feedback {
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            line-height: 1.5;
+            display: none;
+        }
+
+        .feedback.correct {
+            background: rgba(46, 213, 115, 0.15);
+            border: 1px solid rgba(46, 213, 115, 0.3);
+            color: #7bed9f;
+        }
+
+        .feedback.wrong {
+            background: rgba(255, 71, 87, 0.15);
+            border: 1px solid rgba(255, 71, 87, 0.3);
+            color: #ff6b81;
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                padding: 25px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .question-text {
+                font-size: 17px;
+            }
+
+            .result-screen .score {
+                font-size: 56px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Start Screen -->
+        <div id="startScreen" class="start-screen">
+            <div class="header">
+                <h1>🛡️ Техника безопасности</h1>
+            </div>
+            <div class="icon">⚠️</div>
+            <h2>Тест по технике безопасности</h2>
+            <p>Проверьте свои знания по охране труда и технике безопасности. Тест состоит из 10 вопросов с вариантами ответов. Для прохождения необходимо выбрать один правильный ответ на каждый вопрос.</p>
+            <button class="btn-start" onclick="startQuiz()">Начать тест</button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quizScreen" class="hidden">
+            <div class="header">
+                <h1>🛡️ Тест по ТБ</h1>
+                <p>Выберите правильный ответ</p>
+            </div>
+
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <div class="question-counter" id="questionCounter"></div>
+            <div class="question-text" id="questionText"></div>
+
+            <div class="options" id="optionsContainer"></div>
+
+            <div class="feedback" id="feedback"></div>
+
+            <button class="btn btn-next" id="nextBtn" disabled onclick="nextQuestion()">
+                Далее
+            </button>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="resultScreen" class="result-screen">
+            <div class="icon" id="resultIcon"></div>
+            <h2 id="resultTitle"></h2>
+            <div class="score-label">Ваш результат</div>
+            <div class="score" id="scoreDisplay"></div>
+            <div class="result-message" id="resultMessage"></div>
+            <div class="result-bar">
+                <div class="result-bar-fill" id="resultBarFill"></div>
+            </div>
+            <button class="btn btn-restart" onclick="restartQuiz()">Пройти заново</button>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "Что необходимо сделать в первую очередь при обнаружении пожара?",
+                options: [
+                    "Попытаться самостоятельно потушить огонь",
+                    "Сообщить о пожаре и вызвать пожарную охрану",
+                    "Собрать личные вещи и покинуть здание",
+                    "Открыть окна для проветривания"
+                ],
+                correct: 1,
+                explanation: "При обнаружении пожара первым делом необходимо сообщить о нём и вызвать пожарную охрану по телефону 101 или 112."
+            },
+            {
+                question: "Какой огнетушитель НЕЛЬЗЯ использовать для тушения электрооборудования под напряжением?",
+                options: [
+                    "Углекислотный (ОУ)",
+                    "Порошковый (ОП)",
+                    "Пенный (ОВП)",
+                    "Хладоновый"
+                ],
+                correct: 2,
+                explanation: "Пенные огнетушители нельзя применять для тушения электроустановок под напряжением, так как пена проводит электричество."
+            },
+            {
+                question: "С какой периодичностью должен проводиться повторный инструктаж по охране труда?",
+                options: [
+                    "Ежемесячно",
+                    "Не реже одного раза в 6 месяцев",
+                    "Один раз в год",
+                    "Один раз в 3 года"
+                ],
+                correct: 1,
+                explanation: "Повторный инструктаж по охране труда проводится не реже одного раза в 6 месяцев для всех работников."
+            },
+            {
+                question: "Что означает знак безопасности жёлтого треугольника с чёрной каймой и восклицательным знаком?",
+                options: [
+                    "Запрещающий знак",
+                    "Предписывающий знак",
+                    "Предупреждающий знак",
+                    "Указательный знак"
+                ],
+                correct: 2,
+                explanation: "Жёлтый треугольник с чёрной каймой — это предупреждающий знак, который предупреждает об опасности."
+            },
+            {
+                question: "Разрешается ли работать на неисправном оборудовании?",
+                options: [
+                    "Да, если работа срочная",
+                    "Да, с разрешения руководителя",
+                    "Нет, необходимо сообщить руководителю и не приступать к работе",
+                    "Да, если используются дополнительные средства защиты"
+                ],
+                correct: 2,
+                explanation: "Работать на неисправном оборудовании категорически запрещено. Необходимо сообщить руководителю и не приступать к работе до устранения неисправности."
+            },
+            {
+                question: "Какое напряжение считается безопасным для переносных светильников в помещениях с повышенной опасностью?",
+                options: [
+                    "Не выше 220 В",
+                    "Не выше 127 В",
+                    "Не выше 50 В",
+                    "Не выше 12 В"
+                ],
+                correct: 2,
+                explanation: "В помещениях с повышенной опасностью напряжение переносных светильников не должно превышать 50 В."
+            },
+            {
+                question: "Что необходимо сделать при получении травмы на производстве?",
+                options: [
+                    "Продолжить работу, если травма несерьёзная",
+                    "Скрыть факт травмы от руководства",
+                    "Сообщить руководителю, оказать первую помощь и при необходимости вызвать скорую",
+                    "Самостоятельно добраться до медпункта без уведомления"
+                ],
+                correct: 2,
+                explanation: "При травме необходимо немедленно сообщить руководителю, оказать первую помощь пострадавшему и при необходимости вызвать скорую помощь."
+            },
+            {
+                question: "Какие средства индивидуальной защиты (СИЗ) обязательны при работе с химическими веществами?",
+                options: [
+                    "Только защитные очки",
+                    "Только респиратор",
+                    "Только защитные перчатки",
+                    "Комплект СИЗ в зависимости от свойств веществ (очки, перчатки, респиратор, спецодежда)"
+                ],
+                correct: 3,
+                explanation: "При работе с химическими веществами необходимо использовать полный комплект СИЗ, соответствующий свойствам используемых веществ."
+            },
+            {
+                question: "Как часто должен проводиться инструктаж при выполнении работ повышенной опасности?",
+                options: [
+                    "Перед началом каждой смены",
+                    "Один раз в месяц",
+                    "Один раз перед началом работ (целевой инструктаж)",
+                    "Один раз в квартал"
+                ],
+                correct: 2,
+                explanation: "Перед выполнением работ повышенной опасности проводится целевой инструктаж, который фиксируется в наряде-допуске."
+            },
+            {
+                question: "Где должны располагаться аптечки первой помощи на производстве?",
+                options: [
+                    "В кабинете руководителя",
+                    "В легкодоступных местах на каждом этаже/участке",
+                    "Только в медицинском кабинете",
+                    "На складе"
+                ],
+                correct: 1,
+                explanation: "Аптечки первой помощи должны находиться в легкодоступных местах на каждом производственном участке или этаже."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+
+        function startQuiz() {
+            document.getElementById('startScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.remove('hidden');
+            showQuestion();
+        }
+
+        function showQuestion() {
+            answered = false;
+            const q = questions[currentQuestion];
+
+            document.getElementById('questionCounter').textContent =
+                `Вопрос ${currentQuestion + 1} из ${questions.length}`;
+            document.getElementById('questionText').textContent = q.question;
+
+            document.getElementById('progressBar').style.width =
+                `${((currentQuestion) / questions.length) * 100}%`;
+
+            const container = document.getElementById('optionsContainer');
+            container.innerHTML = '';
+
+            const letters = ['А', 'Б', 'В', 'Г'];
+
+            q.options.forEach((option, index) => {
+                const div = document.createElement('div');
+                div.className = 'option';
+                div.innerHTML = `
+                    <span class="option-letter">${letters[index]}</span>
+                    <span>${option}</span>
+                `;
+                div.addEventListener('click', () => selectOption(index));
+                container.appendChild(div);
+            });
+
+            document.getElementById('feedback').style.display = 'none';
+            document.getElementById('feedback').className = 'feedback';
+
+            const nextBtn = document.getElementById('nextBtn');
+            nextBtn.disabled = true;
+            nextBtn.textContent = currentQuestion === questions.length - 1 ? 'Завершить' : 'Далее';
+        }
+
+        function selectOption(index) {
+            if (answered) return;
+            answered = true;
+
+            const q = questions[currentQuestion];
+            const options = document.querySelectorAll('.option');
+            const feedback = document.getElementById('feedback');
+
+            options.forEach((opt, i) => {
+                opt.style.pointerEvents = 'none';
+                if (i === q.correct) {
+                    opt.classList.add('correct');
+                }
+                if (i === index && i !== q.correct) {
+                    opt.classList.add('wrong');
+                }
+            });
+
+            if (index === q.correct) {
+                score++;
+                feedback.className = 'feedback correct';
+                feedback.innerHTML = `✅ Верно! ${q.explanation}`;
+            } else {
+                feedback.className = 'feedback wrong';
+                feedback.innerHTML = `❌ Неверно. ${q.explanation}`;
+            }
+
+            feedback.style.display = 'block';
+            document.getElementById('nextBtn').disabled = false;
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+
+            if (currentQuestion >= questions.length) {
+                showResult();
+                return;
+            }
+
+            showQuestion();
+        }
+
+        function showResult() {
+            document.getElementById('quizScreen').classList.add('hidden');
+            document.getElementById('resultScreen').style.display = 'block';
+
+            const percent = Math.round((score / questions.length) * 100);
+
+            document.getElementById('scoreDisplay').textContent = `${score}/${questions.length}`;
+
+            let icon, title, message;
+
+            if (percent >= 90) {
+                icon = '🏆';
+                title = 'Отличный результат!';
+                message = 'Вы прекрасно знаете правила техники безопасности. Так держать!';
+            } else if (percent >= 70) {
+                icon = '👍';
+                title = 'Хороший результат!';
+                message = 'Вы хорошо разбираетесь в технике безопасности, но есть над чем поработать.';
+            } else if (percent >= 50) {
+                icon = '📖';
+                title = 'Удовлетворительно';
+                message = 'Рекомендуем повторить правила техники безопасности для повышения уровня знаний.';
+            } else {
+                icon = '⚠️';
+                title = 'Неудовлетворительно';
+                message = 'Необходимо серьёзно изучить правила техники безопасности. Это важно для вашей безопасности!';
+            }
+
+            document.getElementById('resultIcon').textContent = icon;
+            document.getElementById('resultTitle').textContent = title;
+            document.getElementById('resultMessage').textContent = message;
+
+            const barFill = document.getElementById('resultBarFill');
+            setTimeout(() => {
+                barFill.style.width = `${percent}%`;
+            }, 100);
+
+            if (percent >= 70) {
+                barFill.className = 'result-bar-fill good';
+            } else if (percent >= 50) {
+                barFill.className = 'result-bar-fill medium';
+            } else {
+                barFill.className = 'result-bar-fill bad';
+            }
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            answered = false;
+
+            document.getElementById('resultScreen').style.display = 'none';
+            document.getElementById('resultBarFill').style.width = '0%';
+            document.getElementById('quizScreen').classList.remove('hidden');
+            showQuestion();
+        }
+    </script>
+</body>
+</html>
